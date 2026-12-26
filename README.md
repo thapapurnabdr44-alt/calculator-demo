@@ -1,8 +1,20 @@
 # Python Calculator Demo
 
-A small, dependency-free command-line calculator built with Python 3. It uses `ast` to safely evaluate expressions — no `eval()` or `exec()`.
+A small, dependency-free calculator built with Python 3. It uses `ast` to safely evaluate expressions — no `eval()` or `exec()`.
 
-## Run
+## GUI calculator (default)
+
+A handheld-style calculator with a faux LCD display, beveled keys, solar-panel detail, keyboard support, memory keys (`MC`, `MR`, `M+`), and an icon:
+
+```powershell
+python calculator_gui.py
+```
+
+Buttons: `√`, `x²`, `xʸ`, `π`, `AC`, `(`, `)`, `MC`, `MR`, `M+`, `⌫`, `%`, `Ans`, `0-9`, `.`, `+`, `−`, `×`, `÷`, `=`.
+
+Keyboard: digits, operators, `Enter`/`=` to calculate, `Esc` to clear, `Backspace`, `p` for π.
+
+## Command-line calculator
 
 ```powershell
 python main.py
@@ -20,6 +32,8 @@ calc> sqrt(16) + pi
 calc> history
 ```
 
+Commands: `history`, `clear`, `help`, `quit` / `exit`.
+
 ## Supported syntax
 
 - Operators: `+`, `-`, `*`, `/`, `//`, `%`, `**`, unary `+`/`-`
@@ -27,24 +41,15 @@ calc> history
 - Constants: `pi`, `e`, `ans` (previous result)
 - Functions: `abs`, `sqrt`, `sin`, `cos`, `tan`, `log`, `exp`, `round`
 
-## Commands
-
-| Command | Description |
-| --- | --- |
-| `history` | Show recent calculations |
-| `clear` | Clear history |
-| `help` | Show help text |
-| `quit` / `exit` | Exit the program |
-
 ## Build a Windows executable
 
 With PyInstaller installed (`python -m pip install pyinstaller`):
 
 ```powershell
-python -m PyInstaller --onefile --console --clean --name calculator --distpath . main.py
+python -m PyInstaller --onefile --windowed --clean --name calculator --icon icon.ico --distpath . calculator_gui.py
 ```
 
-This produces `calculator.exe` in the project folder (ignored by Git).
+This produces `calculator.exe` in the project folder (ignored by Git). For a console-only build, use `main.py` without `--windowed`.
 
 ## Run tests
 
@@ -57,5 +62,7 @@ python -m unittest discover -s tests -v
 | File | Purpose |
 | --- | --- |
 | `calculator.py` | Safe AST expression evaluator and `Calculator` state class |
+| `calculator_gui.py` | Handheld-style tkinter GUI |
 | `main.py` | Interactive CLI |
-| `tests/test_calculator.py` | Unit tests |
+| `icon.ico` | Application icon |
+| `tests/` | Unit tests |
