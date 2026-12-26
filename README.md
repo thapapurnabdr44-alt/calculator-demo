@@ -36,6 +36,16 @@ calc> history
 | `help` | Show help text |
 | `quit` / `exit` | Exit the program |
 
+## Build a Windows executable
+
+With PyInstaller installed (`python -m pip install pyinstaller`):
+
+```powershell
+python -m PyInstaller --onefile --console --clean --name calculator --distpath . main.py
+```
+
+This produces `calculator.exe` in the project folder (ignored by Git).
+
 ## Run tests
 
 ```powershell
